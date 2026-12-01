@@ -24,3 +24,5 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
+# Intermediate candidate models
+results/*candidate*.pkl
