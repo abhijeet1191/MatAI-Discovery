@@ -1,0 +1,5 @@
+Rank,Material,Predicted Band Gap (eV),Classification,Total Elements,Total Atoms,Target Difference (eV),Suitability Score (%)
+1,TiO2,2.5094,Semiconductor-like,2,3.0,0.5094,74.53
+2,Al2O3,2.7021,Semiconductor-like,2,5.0,0.7021,64.9
+3,SiO2,3.0047,Insulator-like,2,3.0,1.0047,49.76
+4,CsGdO3,0.1894,Semiconductor-like,3,5.0,1.8106,9.47

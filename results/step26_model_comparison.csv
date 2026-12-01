@@ -1,0 +1,3 @@
+Model,Model File,Model Type,Expected Features,Dataset Features,Feature Names Match,Prediction Successful,Mean Prediction,Minimum Prediction,Maximum Prediction
+Original Extra Trees,best_extra_trees_model.pkl,Pipeline,132,132,True,True,0.8746599999999999,0.0,3.0599999999999925
+Step 21 General Model,step21_general_model_candidate.pkl,Pipeline,132,132,True,True,0.9981800000000011,0.0,2.579450000000002

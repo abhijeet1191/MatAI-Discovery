@@ -1,0 +1,2 @@
+Target Coverage,Actual Test Coverage,Calibration Quantile,Average Interval Width,Test MAE,Test RMSE,Test R2,Training Samples,Calibration Samples,Test Samples
+90,90.87947882736157,1.2282499999999956,2.4564999999999912,0.41966574375678606,0.7694747946636671,0.6972378687185411,2762,921,921

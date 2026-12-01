@@ -1,0 +1,9 @@
+{
+    "band_gap_threshold_eV": 3.0,
+    "probability_threshold": 0.3999999999999999,
+    "minimum_recall_target": 0.8,
+    "validation_recall": 0.8222222222222222,
+    "validation_precision": 0.592,
+    "validation_f1": 0.6883720930232559,
+    "status": "Recall target achieved"
+}

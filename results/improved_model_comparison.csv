@@ -1,0 +1,4 @@
+Model,Best CV MAE,Test MAE,Test RMSE,Test R2,Best Parameters
+XGBoost,0.4150966160807975,0.4152005979242349,0.8014245088692562,0.7013684843898713,"{'model__colsample_bytree': 0.7, 'model__learning_rate': 0.05, 'model__max_depth': 8, 'model__min_child_weight': 1, 'model__n_estimators': 300, 'model__reg_lambda': 0.5, 'model__subsample': 1.0}"
+Extra Trees,0.41904814398377077,0.410066314694173,0.8046394464027076,0.6989677408258492,"{'model__n_estimators': 200, 'model__min_samples_split': 2, 'model__min_samples_leaf': 2, 'model__max_features': 1.0, 'model__max_depth': None}"
+Random Forest,0.45105559358592406,0.4456266468469399,0.8359013680017573,0.6751218743376765,"{'model__n_estimators': 300, 'model__min_samples_split': 2, 'model__min_samples_leaf': 1, 'model__max_features': 0.7, 'model__max_depth': None}"

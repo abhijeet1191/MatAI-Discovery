@@ -1,0 +1,6 @@
+{
+    "band_gap_threshold_eV": 3.0,
+    "probability_threshold": 0.4,
+    "minimum_high_gap_recall": 0.8,
+    "selection_status": "No threshold achieved recall >= 0.80. Selected best F1 as a provisional candidate."
+}
