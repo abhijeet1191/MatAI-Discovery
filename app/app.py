@@ -998,7 +998,7 @@ with tab2:
 
 with tab3:
 
-    st.header("SHAP Explainable AI")
+    st.header("🧠 SHAP Explainable AI")
 
     st.write(
         "SHAP explains how features contribute "
@@ -1012,15 +1012,27 @@ with tab3:
     ranking_path = shap_dir / "shap_feature_ranking.csv"
 
     if importance_path.exists():
+
         st.subheader("Global Feature Importance")
-        st.image(str(importance_path), use_container_width=True)
+
+        st.image(
+            str(importance_path),
+            use_container_width=True
+        )
 
     if summary_path.exists():
+
         st.subheader("SHAP Summary Plot")
-        st.image(str(summary_path), use_container_width=True)
+
+        st.image(
+            str(summary_path),
+            use_container_width=True
+        )
 
     if ranking_path.exists():
+
         st.subheader("Feature Ranking")
+
         ranking_df = pd.read_csv(ranking_path)
 
         st.dataframe(
@@ -1028,13 +1040,214 @@ with tab3:
             use_container_width=True
         )
 
+
+    st.divider()
+
+    st.header("🔍 Individual Prediction Explanation")
+
+    st.write(
+        "Understand how different material features "
+        "influence an individual band gap prediction."
+    )
+
+
+    local_formula = st.session_state.get(
+        "prediction_formula",
+        "Al2O3"
+    ).strip()
+
+    st.info(
+        f"Material selected from Tab 1: **{local_formula}**"
+    )
+
+    if st.button(
+        "Generate Individual SHAP Explanation",
+        type="primary",
+        key="individual_shap_button"
+    ):
+
+        try:
+
+            import shap
+            import matplotlib.pyplot as plt
+
+            with st.spinner(
+                "Generating individual SHAP explanation..."
+            ):
+
+                composition = Composition(local_formula)
+
+                features = featurizer.featurize(composition)
+
+                input_df = pd.DataFrame(
+                    [features],
+                    columns=featurizer.feature_labels()
+                )
+
+                input_df = input_df.reindex(
+                    columns=feature_columns
+                )
+
+                input_df = input_df.replace(
+                    [np.inf, -np.inf],
+                    np.nan
+                )
+
+                imputer = model.named_steps["imputer"]
+
+                estimator = model.named_steps["model"]
+
+                input_imputed = imputer.transform(input_df)
+
+                prediction = float(
+                    np.asarray(
+                        model.predict(input_df)
+                    ).reshape(-1)[0]
+                )
+
+
+                explainer = shap.TreeExplainer(estimator)
+
+                shap_values = explainer.shap_values(
+                    input_imputed
+                )
+
+                if isinstance(shap_values, list):
+                    shap_values = shap_values[0]
+
+                shap_values = np.asarray(shap_values)
+
+                if shap_values.ndim == 3:
+                    shap_values = shap_values[0, :, 0]
+
+                elif shap_values.ndim == 2:
+                    shap_values = shap_values[0]
+
+                base_value = float(
+                    np.asarray(
+                        explainer.expected_value
+                    ).reshape(-1)[0]
+                )
+
+                explanation = shap.Explanation(
+                    values=shap_values,
+                    base_values=base_value,
+                    data=input_imputed[0],
+                    feature_names=feature_columns
+                )
+
+
+            st.success(
+                "Individual SHAP Explanation Generated!"
+            )
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+
+                st.metric(
+                    "Material Formula",
+                    local_formula
+                )
+
+            with col2:
+
+                st.metric(
+                    "Predicted Band Gap",
+                    f"{prediction:.4f} eV"
+                )
+
+            st.write(
+                f"**SHAP Base Value:** {base_value:.4f} eV"
+            )
+
+
+            st.divider()
+
+            st.subheader("SHAP Waterfall Plot")
+
+            st.write(
+                "This plot explains how individual features "
+                "move the prediction away from the base value."
+            )
+
+            shap.plots.waterfall(
+                explanation,
+                max_display=15,
+                show=False
+            )
+
+            fig = plt.gcf()
+
+            st.pyplot(
+                fig,
+                use_container_width=True
+            )
+
+            plt.close(fig)
+
+
+            st.divider()
+
+            st.subheader("Top 15 Feature Contributions")
+
+            contribution_df = pd.DataFrame({
+
+                "Feature": feature_columns,
+
+                "Feature Value": input_imputed[0],
+
+                "SHAP Contribution": shap_values,
+
+                "Direction": np.where(
+                    shap_values > 0,
+                    "Increases Prediction",
+                    np.where(
+                        shap_values < 0,
+                        "Decreases Prediction",
+                        "No Effect"
+                    )
+                )
+
+            })
+
+            contribution_df["Absolute Contribution"] = (
+                contribution_df["SHAP Contribution"].abs()
+            )
+
+            contribution_df = (
+                contribution_df
+                .sort_values(
+                    "Absolute Contribution",
+                    ascending=False
+                )
+                .head(15)
+                .reset_index(drop=True)
+            )
+
+            st.dataframe(
+                contribution_df,
+                use_container_width=True,
+                hide_index=True
+            )
+
+            st.caption(
+                "Positive SHAP values increase the prediction "
+                "relative to the base value. Negative SHAP values "
+                "decrease it. These describe model behavior, "
+                "not physical causation."
+            )
+
+        except Exception as error:
+
+            st.error(
+                f"Individual SHAP Explanation Error: {error}"
+            )
+
     st.caption(
         "SHAP values describe model behavior, "
         "not necessarily physical causation."
     )
-
-
-st.divider()
 
 st.caption(
     "MatAI Discovery | Machine Learning + Explainable AI"
@@ -1051,7 +1264,7 @@ with tab4:
         value="Al2O3\nSiO2\nTiO2\nCsGdO3"
     )
 
-    if st.button("Compare Materials"):
+    if st.button("Compare Materials", key="tab4_compare_materials"):
 
         formulas = [
             x.strip()
@@ -1099,46 +1312,67 @@ with tab5:
     st.header("🤖 AI Material Recommendation System")
 
     st.write(
-       "Find suitable materials based on your desired "
-        "predicted band gap range."
+        "Discover suitable materials based on your desired "
+        "predicted band gap range and target band gap."
     )
 
     st.info(
         "This system screens material compositions from "
-        "the Matbench experimental dataset and predicts "
+        "the MatBench experimental dataset and predicts "
         "their band gaps using the trained Extra Trees model. "
         "Results are ML estimates, not experimental measurements."
     )
 
-
     col1, col2 = st.columns(2)
 
     with col1:
+
         min_gap = st.number_input(
             "Minimum Band Gap (eV)",
             min_value=0.0,
             max_value=10.0,
             value=1.0,
-            step=0.1
+            step=0.1,
+            key="tab5_min_gap"
         )
 
     with col2:
+
         max_gap = st.number_input(
             "Maximum Band Gap (eV)",
             min_value=0.0,
             max_value=10.0,
             value=3.0,
-            step=0.1
+            step=0.1,
+            key="tab5_max_gap"
         )
+
+    target_gap = st.number_input(
+        "Target Band Gap (eV)",
+        min_value=0.0,
+        max_value=10.0,
+        value=2.0,
+        step=0.1,
+        key="tab5_target_gap"
+    )
 
     top_n = st.slider(
         "Number of Recommended Materials",
-        5, 50, 10
+        min_value=5,
+        max_value=50,
+        value=10,
+        key="tab5_top_n"
+    )
+
+    st.caption(
+        "Materials are ranked according to their absolute "
+        "difference from the target band gap."
     )
 
     if st.button(
         "Find Best Materials",
-        type="primary"
+        type="primary",
+        key="tab5_find_materials"
     ):
 
         if min_gap >= max_gap:
@@ -1147,18 +1381,51 @@ with tab5:
                 "Maximum band gap must be greater than minimum."
             )
 
+        elif not min_gap <= target_gap <= max_gap:
+
+            st.error(
+                "Target band gap must be within the selected range."
+            )
+
         else:
 
             try:
 
                 with st.spinner(
-                    "Searching and analyzing 4604 materials..."
+                    "Analyzing material compositions and predicting band gaps..."
                 ):
 
 
-                    raw_df = pd.read_csv(
-                        BASE_DIR / "matbench_expt_gap.csv"
+                    dataset_paths = [
+                        BASE_DIR / "matbench_expt_gap.csv",
+                        BASE_DIR / "data" / "matbench_expt_gap.csv"
+                    ]
+
+                    dataset_path = next(
+                        (
+                            path
+                            for path in dataset_paths
+                            if path.exists()
+                        ),
+                        None
                     )
+
+                    if dataset_path is None:
+
+                        raise FileNotFoundError(
+                            "MatBench dataset not found. "
+                            "Place matbench_expt_gap.csv in the "
+                            "project root or data folder."
+                        )
+
+                    raw_df = pd.read_csv(dataset_path)
+
+                    if "composition" not in raw_df.columns:
+
+                        raise ValueError(
+                            "Dataset does not contain "
+                            "'composition' column."
+                        )
 
                     formulas = (
                         raw_df["composition"]
@@ -1167,7 +1434,6 @@ with tab5:
                         .unique()
                         .tolist()
                     )
-
 
                     feature_rows = []
                     valid_formulas = []
@@ -1189,6 +1455,12 @@ with tab5:
                         except Exception:
                             continue
 
+                    if not feature_rows:
+
+                        raise ValueError(
+                            "No valid material features generated."
+                        )
+
                     candidate_df = pd.DataFrame(
                         feature_rows,
                         columns=featurizer.feature_labels()
@@ -1203,9 +1475,17 @@ with tab5:
                         np.nan
                     )
 
+                    predictions = np.asarray(
+                        model.predict(candidate_df),
+                        dtype=float
+                    ).reshape(-1)
 
-                    predictions = model.predict(candidate_df)
+                    if len(predictions) != len(valid_formulas):
 
+                        raise ValueError(
+                            "Prediction count does not match "
+                            "the number of valid materials."
+                        )
 
                     recommendation_df = pd.DataFrame({
 
@@ -1215,80 +1495,299 @@ with tab5:
 
                     })
 
+                    recommendation_df = recommendation_df[
+                        np.isfinite(
+                            recommendation_df[
+                                "Predicted Band Gap (eV)"
+                            ]
+                        )
+                    ].copy()
 
                     recommendation_df = recommendation_df[
-                        (recommendation_df[
-                            "Predicted Band Gap (eV)"
-                        ] >= min_gap)
+                        (
+                            recommendation_df[
+                                "Predicted Band Gap (eV)"
+                            ] >= min_gap
+                        )
                         &
-                        (recommendation_df[
-                            "Predicted Band Gap (eV)"
-                        ] <= max_gap)
-                    ]
+                        (
+                            recommendation_df[
+                                "Predicted Band Gap (eV)"
+                            ] <= max_gap
+                        )
+                    ].copy()
 
+                    if recommendation_df.empty:
+
+                        raise ValueError(
+                            "No materials found in the selected "
+                            "band gap range."
+                        )
+
+                    recommendation_df[
+                        "Target Difference (eV)"
+                    ] = (
+                        recommendation_df[
+                            "Predicted Band Gap (eV)"
+                        ] - target_gap
+                    ).abs()
 
                     recommendation_df = (
                         recommendation_df
                         .sort_values(
-                            "Predicted Band Gap (eV)"
+                            by="Target Difference (eV)",
+                            ascending=True
                         )
-                        .head(top_n)
                         .reset_index(drop=True)
                     )
 
-
-                st.success(
-                    f"Found {len(recommendation_df)} "
-                    "matching materials!"
-                )
-
-                if not recommendation_df.empty:
-
-                    st.subheader(
-                        "🏆 Recommended Materials"
+                    original_recommendations = (
+                        recommendation_df
+                        .head(top_n)
+                        .copy()
+                        .reset_index(drop=True)
                     )
 
-                    st.dataframe(
-                        recommendation_df,
-                        use_container_width=True
-                    )
+                    diverse_source = recommendation_df.copy()
 
-                    
-
-                    st.subheader(
-                        "Predicted Band Gap Comparison"
-                    )
-
-                    st.bar_chart(
-                        recommendation_df.set_index(
-                            "Material"
+                    diverse_source["Chemical System"] = (
+                        diverse_source["Material"].apply(
+                            lambda formula: "-".join(
+                                sorted(
+                                    element.symbol
+                                    for element in Composition(
+                                        formula
+                                    ).elements
+                                )
+                            )
                         )
                     )
 
+                    diverse_rows = []
 
-                    st.download_button(
-                        "Download Recommendations CSV",
+                    used_systems = set()
 
-                        recommendation_df.to_csv(
-                            index=False
-                        ),
 
-                        file_name="AI_material_recommendations.csv",
+                    for _, row in diverse_source.iterrows():
 
-                        mime="text/csv"
+                        chemical_system = row["Chemical System"]
+
+                        if chemical_system not in used_systems:
+
+                            diverse_rows.append(row)
+
+                            used_systems.add(
+                                chemical_system
+                            )
+
+                        if len(diverse_rows) >= top_n:
+                            break
+
+
+                    if len(diverse_rows) < top_n:
+
+                        selected_materials = {
+                            row["Material"]
+                            for row in diverse_rows
+                        }
+
+                        remaining_df = diverse_source[
+                            ~diverse_source["Material"].isin(
+                                selected_materials
+                            )
+                        ]
+
+                        for _, row in remaining_df.iterrows():
+
+                            diverse_rows.append(row)
+
+                            if len(diverse_rows) >= top_n:
+                                break
+
+                    diverse_recommendations = pd.DataFrame(
+                        diverse_rows
+                    ).reset_index(drop=True)
+
+                st.success(
+                    f"Analysis completed! "
+                    f"Found {len(recommendation_df)} matching materials."
+                )
+
+                st.divider()
+
+                st.header(
+                    "🏆 Original Top Recommendations"
+                )
+
+                st.write(
+                    f"Target Band Gap: **{target_gap:.4f} eV**"
+                )
+
+                st.caption(
+                    "These materials are ranked strictly by their "
+                    "distance from the selected target band gap. "
+                    "Repeated predicted values are retained."
+                )
+
+                st.dataframe(
+                    original_recommendations.round(6),
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+                st.subheader(
+                    "📊 Original Recommendation Comparison"
+                )
+
+                st.bar_chart(
+                    original_recommendations.set_index(
+                        "Material"
+                    )[
+                        ["Predicted Band Gap (eV)"]
+                    ]
+                )
+
+                best_material = original_recommendations.iloc[0]
+
+                col1, col2, col3 = st.columns(3)
+
+                with col1:
+
+                    st.metric(
+                        "Best Material",
+                        best_material["Material"]
                     )
 
-                else:
+                with col2:
 
-                    st.warning(
-                        "No materials found in this band gap range."
+                    st.metric(
+                        "Predicted Band Gap",
+                        f"{best_material['Predicted Band Gap (eV)']:.4f} eV"
                     )
+
+                with col3:
+
+                    st.metric(
+                        "Target Difference",
+                        f"{best_material['Target Difference (eV)']:.4f} eV"
+                    )
+
+                original_csv = (
+                    original_recommendations.to_csv(
+                        index=False
+                    )
+                )
+
+                st.download_button(
+                    "📥 Download Original Recommendations",
+
+                    data=original_csv,
+
+                    file_name="original_material_recommendations.csv",
+
+                    mime="text/csv",
+
+                    key="tab5_download_original"
+                )
+
+                st.divider()
+
+                st.header(
+                    "🌈 Chemically Diverse Recommendations"
+                )
+
+                st.write(
+                    "These recommendations prioritize different "
+                    "chemical systems while maintaining the "
+                    "closest possible target band gap."
+                )
+
+                st.dataframe(
+                    diverse_recommendations.round(6),
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+
+                st.subheader(
+                    "📊 Diverse Material Comparison"
+                )
+
+                st.bar_chart(
+                    diverse_recommendations.set_index(
+                        "Material"
+                    )[
+                        ["Predicted Band Gap (eV)"]
+                    ]
+                )
+
+
+                diverse_csv = (
+                    diverse_recommendations.to_csv(
+                        index=False
+                    )
+                )
+
+                st.download_button(
+                    "📥 Download Diverse Recommendations",
+
+                    data=diverse_csv,
+
+                    file_name="diverse_material_recommendations.csv",
+
+                    mime="text/csv",
+
+                    key="tab5_download_diverse"
+                )
+
+
+                st.divider()
+
+                st.subheader(
+                    "📈 Recommendation Summary"
+                )
+
+                col1, col2, col3 = st.columns(3)
+
+                with col1:
+
+                    st.metric(
+                        "Total Matching Materials",
+                        len(recommendation_df)
+                    )
+
+                with col2:
+
+                    st.metric(
+                        "Unique Predicted Values",
+                        recommendation_df[
+                            "Predicted Band Gap (eV)"
+                        ].nunique()
+                    )
+
+                with col3:
+
+                    st.metric(
+                        "Diverse Chemical Systems",
+                        diverse_recommendations[
+                            "Chemical System"
+                        ].nunique()
+                    )
+
+                st.caption(
+                    "MatAI Discovery | Machine Learning-Based "
+                    "Material Recommendation System"
+                )
 
             except Exception as error:
 
                 st.error(
                     f"Recommendation Error: {error}"
-                )            
+                )
+
+    st.caption(
+        "MatAI Discovery | AI-Based Material Recommendation"
+    )        
 
 
 with tab6:
