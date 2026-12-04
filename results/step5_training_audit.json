@@ -1,0 +1,36 @@
+{
+    "step": "Step 5 - Hyperparameter Tuning",
+    "status": "SUCCESS",
+    "dataset_shape": [
+        4604,
+        135
+    ],
+    "feature_count": 132,
+    "training_samples": 3683,
+    "testing_samples": 921,
+    "overlapping_compositions": 0,
+    "cv_strategy": "GroupKFold",
+    "cv_splits": 5,
+    "random_search_iterations": 12,
+    "models_evaluated": [
+        "Random Forest",
+        "Extra Trees",
+        "XGBoost"
+    ],
+    "selected_model": "XGBoost",
+    "test_metrics": {
+        "MAE": 0.4111813612788161,
+        "RMSE": 0.7755682841193067,
+        "R2 Score": 0.7208826173798667
+    },
+    "output_files": [
+        "best_bandgap_model_candidate.pkl",
+        "step5_candidate_metadata.json",
+        "improved_model_comparison.csv",
+        "step5_search_details.csv",
+        "step5_candidate_predictions.csv",
+        "improved_bandgap_group_results.csv",
+        "step5_training_audit.json"
+    ],
+    "completed_at": "2026-12-04T21:40:28.918962"
+}
