@@ -507,7 +507,6 @@ joblib.dump(
     RESULTS_DIR / "best_model.pkl"
 )
 
-# Legacy filename retained for existing app compatibility.
 joblib.dump(
     best_pipeline,
     RESULTS_DIR / "best_extra_trees_model.pkl"
