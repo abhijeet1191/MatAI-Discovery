@@ -1,0 +1,31 @@
+{
+    "step": "Step 4 - Model Training",
+    "status": "SUCCESS",
+    "dataset_shape": [
+        4604,
+        135
+    ],
+    "feature_count": 132,
+    "training_samples": 3683,
+    "testing_samples": 921,
+    "overlapping_compositions": 0,
+    "selected_model": "Extra Trees",
+    "test_metrics": {
+        "MAE": 0.40725153818313425,
+        "RMSE": 0.8032914875440114,
+        "R2 Score": 0.7005715019984358
+    },
+    "output_files": [
+        "best_model.pkl",
+        "best_extra_trees_model.pkl",
+        "best_model_metadata.json",
+        "predictions.csv",
+        "actual_vs_predicted.csv",
+        "residual_analysis.csv",
+        "residual_analysis.png",
+        "prediction_error.png",
+        "evaluation_metrics.csv",
+        "step4_training_audit.json"
+    ],
+    "completed_at": "2026-12-04T21:15:06.991783"
+}
