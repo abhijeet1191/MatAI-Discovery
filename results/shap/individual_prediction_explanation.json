@@ -1,0 +1,43 @@
+{
+    "formula": "Ag2HgI4",
+    "actual_band_gap": 2.47,
+    "predicted_band_gap": 1.9568999999999983,
+    "prediction_error": 0.5131000000000019,
+    "shap_base_value": 0.9759951126798806,
+    "feature_count": 132,
+    "top_increasing_features": [
+        "MagpieData mean NpValence",
+        "MagpieData maximum NpValence",
+        "MagpieData mode SpaceGroupNumber",
+        "MagpieData avg_dev NpValence",
+        "MagpieData maximum Column",
+        "MagpieData minimum NUnfilled",
+        "MagpieData range NdUnfilled",
+        "MagpieData avg_dev NdUnfilled",
+        "MagpieData range NpValence",
+        "MagpieData maximum MendeleevNumber",
+        "MagpieData minimum SpaceGroupNumber",
+        "MagpieData avg_dev GSvolume_pa",
+        "MagpieData avg_dev GSbandgap",
+        "MagpieData maximum NdUnfilled",
+        "MagpieData mean Column"
+    ],
+    "top_decreasing_features": [
+        "MagpieData mean Number",
+        "MagpieData mean AtomicWeight",
+        "MagpieData mean Row",
+        "MagpieData mean CovalentRadius",
+        "MagpieData avg_dev Electronegativity",
+        "MagpieData avg_dev NsUnfilled",
+        "MagpieData avg_dev MeltingT",
+        "MagpieData mean NsValence",
+        "MagpieData maximum SpaceGroupNumber",
+        "MagpieData mode NdValence",
+        "MagpieData avg_dev NsValence",
+        "MagpieData range NfValence",
+        "MagpieData maximum Number",
+        "MagpieData maximum MeltingT",
+        "MagpieData mean NValence"
+    ],
+    "explanation_note": "Positive SHAP values increase the model prediction relative to its base value; negative SHAP values decrease it."
+}

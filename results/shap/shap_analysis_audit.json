@@ -1,0 +1,28 @@
+{
+    "step": "Step 6 - SHAP Explainable AI",
+    "status": "SUCCESS",
+    "model": "Extra Trees",
+    "estimator": "ExtraTreesRegressor",
+    "dataset_samples": 4604,
+    "feature_count": 132,
+    "shap_samples": 200,
+    "training_samples": 3683,
+    "testing_samples": 921,
+    "overlapping_compositions": 0,
+    "test_mae": 0.40725153818313425,
+    "test_r2": 0.7005715019984358,
+    "individual_formula": "Ag2HgI4",
+    "individual_actual": 2.47,
+    "individual_prediction": 1.9568999999999983,
+    "outputs": [
+        "shap_feature_importance.png",
+        "shap_summary.png",
+        "shap_feature_ranking.csv",
+        "shap_waterfall.png",
+        "individual_top15_contributions.csv",
+        "individual_all_contributions.csv",
+        "individual_prediction_explanation.json",
+        "shap_analysis_audit.json"
+    ],
+    "completed_at": "2026-12-04T22:17:20.781123"
+}
