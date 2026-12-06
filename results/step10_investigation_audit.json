@@ -1,0 +1,26 @@
+{
+    "step": "Step 10 - High Error Material Investigation",
+    "status": "SUCCESS",
+    "total_samples": 4604,
+    "removed_invalid_rows": 0,
+    "high_error_threshold": 2.0,
+    "high_error_materials": 175,
+    "extreme_band_gap_threshold": 8.0,
+    "extreme_band_gap_materials": 12,
+    "parseable_formulas": 4604,
+    "unparseable_formulas": 0,
+    "formula_parseability_percentage": 100.0,
+    "mean_absolute_error": 0.40487720098465096,
+    "maximum_absolute_error": 9.821900000000001,
+    "outputs": [
+        "high_error_materials.csv",
+        "formula_parsing_analysis.csv",
+        "band_gap_range_analysis.csv",
+        "element_count_error_analysis.csv",
+        "high_band_gap_investigation.csv",
+        "high_error_prediction_bias.csv",
+        "high_error_investigation_full.csv",
+        "step10_investigation_audit.json"
+    ],
+    "completed_at": "2026-12-06T19:26:50.642856"
+}

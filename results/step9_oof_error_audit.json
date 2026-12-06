@@ -1,0 +1,30 @@
+{
+    "step": "Step 9 - OOF Error Analysis",
+    "status": "SUCCESS",
+    "total_samples": 4604,
+    "removed_invalid_rows": 0,
+    "overall_mae": 0.40487720098465096,
+    "overall_rmse": 0.7844295332800565,
+    "overall_r2": 0.7052553817295382,
+    "mean_absolute_error": 0.40487720098465096,
+    "median_absolute_error": 0.13375000000000026,
+    "maximum_absolute_error": 9.821900000000001,
+    "mean_signed_error": -0.0370042788879235,
+    "underpredictions": 1308,
+    "overpredictions": 2747,
+    "exact_predictions": 549,
+    "outputs": [
+        "oof_error_analysis.csv",
+        "oof_group_performance.csv",
+        "oof_bandgap_range_performance.csv",
+        "oof_fold_performance.csv",
+        "oof_error_distribution.csv",
+        "oof_worst_predictions.csv",
+        "oof_best_predictions.csv",
+        "oof_error_distribution.png",
+        "oof_actual_vs_predicted.png",
+        "oof_residual_plot.png",
+        "step9_oof_error_audit.json"
+    ],
+    "completed_at": "2026-12-06T19:20:46.674939"
+}

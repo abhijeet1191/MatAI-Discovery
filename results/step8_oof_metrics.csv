@@ -1,0 +1,2 @@
+Model,Estimator,Samples,Unique Compositions,Features,Folds,MAE,RMSE,R2 Score,OOF Coverage (%)
+Extra Trees,ExtraTreesRegressor,4604,4604,132,5,0.40487720098465096,0.7844295332800565,0.7052553817295382,100.0

@@ -1,0 +1,27 @@
+{
+    "step": "Step 8 - Group-Aware OOF Validation",
+    "status": "SUCCESS",
+    "model": "Extra Trees",
+    "estimator": "ExtraTreesRegressor",
+    "dataset_samples": 4604,
+    "removed_invalid_rows": 0,
+    "feature_count": 132,
+    "unique_compositions": 4604,
+    "number_of_folds": 5,
+    "validation_method": "GroupKFold",
+    "oof_coverage_percent": 100.0,
+    "unpredicted_samples": 0,
+    "overlapping_compositions": 0,
+    "mae": 0.40487720098465096,
+    "rmse": 0.7844295332800565,
+    "r2_score": 0.7052553817295382,
+    "tio2_records": 1,
+    "outputs": [
+        "oof_predictions.csv",
+        "tio2_oof_validation.csv",
+        "step8_oof_metrics.csv",
+        "step8_fold_results.csv",
+        "step8_oof_audit.json"
+    ],
+    "completed_at": "2026-12-05T16:08:21.063354"
+}

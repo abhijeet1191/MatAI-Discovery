@@ -1,2 +1,2 @@
-Composition,Reduced Formula,Actual Band Gap,OOF Predicted Band Gap
-TiO2,TiO2,3.3,0.41309999999999997
+Composition,Reduced Formula,Actual Band Gap,OOF Predicted Band Gap,Absolute Error,Fold
+TiO2,TiO2,3.3,0.7160333333333339,2.583966666666666,2

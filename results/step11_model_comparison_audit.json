@@ -1,0 +1,28 @@
+{
+    "step": 11,
+    "status": "completed",
+    "dataset_samples": 4604,
+    "feature_count": 132,
+    "unique_compositions": 4604,
+    "training_samples": 3683,
+    "testing_samples": 921,
+    "overlapping_compositions": 0,
+    "validation_strategy": "GroupShuffleSplit",
+    "random_state": 42,
+    "selected_model": "Original Extra Trees",
+    "model_comparison": [
+        {
+            "Model": "Original Extra Trees",
+            "MAE": 0.40725153818313425,
+            "RMSE": 0.8032914875440114,
+            "R2 Score": 0.7005715019984358
+        },
+        {
+            "Model": "Optimized Candidate",
+            "MAE": 0.4111813612788161,
+            "RMSE": 0.7755682841193067,
+            "R2 Score": 0.7208826173798667
+        }
+    ],
+    "feature_compatibility": "passed"
+}
