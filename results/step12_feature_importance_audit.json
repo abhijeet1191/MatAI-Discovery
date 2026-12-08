@@ -1,0 +1,18 @@
+{
+    "step": 12,
+    "status": "completed",
+    "model": "ExtraTreesRegressor",
+    "total_samples": 4604,
+    "feature_count": 132,
+    "training_samples": 3683,
+    "testing_samples": 921,
+    "overlapping_compositions": 0,
+    "validation_strategy": "GroupShuffleSplit",
+    "random_state": 42,
+    "permutation_repeats": 10,
+    "high_band_gap_threshold": 3.0,
+    "high_band_gap_samples": 95,
+    "high_band_gap_analysis": "completed",
+    "top_tree_feature": "MagpieData mean NpValence",
+    "top_permutation_feature": "MagpieData mean NpValence"
+}

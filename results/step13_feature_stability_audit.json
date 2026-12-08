@@ -1,0 +1,15 @@
+{
+    "step": 13,
+    "analysis": "Feature Correlation and Stability",
+    "samples": 4604,
+    "features": 132,
+    "unique_groups": 4604,
+    "validation_strategy": "GroupKFold",
+    "folds": 5,
+    "top_correlation_features": 20,
+    "high_correlation_pairs": 3,
+    "group_leakage": 0,
+    "mean_fold_mae": 0.40487604595666327,
+    "top_stable_feature": "MagpieData mean NpValence",
+    "status": "SUCCESS"
+}

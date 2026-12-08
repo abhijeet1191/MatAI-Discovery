@@ -1,0 +1,6 @@
+Fold,Training Samples,Validation Samples,Overlapping Groups,Baseline MAE,Top Feature
+1,3683,921,0,0.4073845819761128,MagpieData mean NpValence
+2,3683,921,0,0.41436568946796964,MagpieData mean NpValence
+3,3683,921,0,0.3537505247918927,MagpieData mean NpValence
+4,3683,921,0,0.4493211364458921,MagpieData mean NpValence
+5,3684,920,0,0.39955829710144924,MagpieData mean NpValence
