@@ -245,6 +245,6 @@ Interests:
 
 If you find this project interesting, consider giving the repository a star.
 
-Contributions, suggestions, and feedback are welcome..
+Contributions, suggestions, and feedback are welcome....
 
 **MatAI Discovery – Exploring Materials Through Artificial Intelligence.**
