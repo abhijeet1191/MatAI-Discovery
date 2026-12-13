@@ -1,0 +1,20 @@
+{
+    "step": 16,
+    "method": "Group-Aware Mondrian Conformal Prediction",
+    "alpha": 0.1,
+    "target_coverage": 90.0,
+    "actual_coverage": 91.42236699239956,
+    "average_interval_width": 2.2559528049221846,
+    "global_quantile": 1.1531666666666665,
+    "training_samples": 2762,
+    "calibration_samples": 921,
+    "test_samples": 921,
+    "training_groups": 2762,
+    "calibration_groups": 921,
+    "test_groups": 921,
+    "overlapping_groups": 0,
+    "group_separation": "PASSED",
+    "mae": 0.4210682591386174,
+    "rmse": 0.7685474991225514,
+    "r2": 0.704360445934173
+}

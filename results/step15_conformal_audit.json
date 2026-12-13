@@ -1,0 +1,19 @@
+{
+    "Step": 15,
+    "Method": "Group-Aware Split Conformal Prediction",
+    "Model": "ExtraTreesRegressor",
+    "Alpha": 0.1,
+    "Target Coverage": 90.0,
+    "Actual Test Coverage": 88.49077090119435,
+    "Calibration Quantile": 1.1531666666666665,
+    "Training Samples": 2762,
+    "Calibration Samples": 921,
+    "Test Samples": 921,
+    "Training Groups": 2762,
+    "Calibration Groups": 921,
+    "Test Groups": 921,
+    "Overlapping Groups": 0,
+    "MAE": 0.4210682591386174,
+    "RMSE": 0.7685474991225514,
+    "R2 Score": 0.704360445934173
+}

@@ -1,0 +1,2 @@
+Target Coverage,Actual Coverage,Average Interval Width,Global Calibration Quantile,MAE,RMSE,R2,Training Samples,Calibration Samples,Test Samples,Overlapping Groups
+90.0,91.42236699239956,2.2559528049221846,1.1531666666666665,0.4210682591386174,0.7685474991225514,0.704360445934173,2762,921,921,0

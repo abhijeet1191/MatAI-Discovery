@@ -1,0 +1,7 @@
+Predicted Band Gap Group,Calibration Samples,Calibration Quantile,Method
+0 eV or below,119,0.0,Group calibration
+0-1 eV,424,0.751033333333333,Group calibration
+1-3 eV,328,1.7470333333333314,Group calibration
+3-5 eV,40,3.002700000000003,Group calibration
+5-8 eV,8,1.1531666666666665,Global fallback
+Above 8 eV,2,1.1531666666666665,Global fallback
