@@ -1,0 +1,21 @@
+{
+    "step": 17,
+    "status": "COMPLETED",
+    "total_samples": 4604,
+    "feature_count": 132,
+    "high_gap_threshold": 3.0,
+    "training_samples": 3683,
+    "testing_samples": 921,
+    "high_gap_training_samples": 352,
+    "high_gap_testing_samples": 95,
+    "overlapping_groups": 0,
+    "original_model_mae": 1.1928007017543862,
+    "specialized_model_mae": 0.45625017543859664,
+    "original_model_rmse": 1.7085786055368497,
+    "specialized_model_rmse": 0.6439677043316864,
+    "original_model_r2": -1.0327399588271535,
+    "specialized_model_r2": 0.711237979631024,
+    "original_better_samples": 21,
+    "specialized_better_samples": 74,
+    "equal_samples": 0
+}
