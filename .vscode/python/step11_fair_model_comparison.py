@@ -327,7 +327,7 @@ print(
 )
 
 comparison_df.to_csv(
-    RESULTS_DIR / "step12_fair_model_comparison.csv",
+    RESULTS_DIR / "step11_fair_model_comparison.csv",
     index=False
 )
 
@@ -436,7 +436,7 @@ print(
 )
 
 group_results_df.to_csv(
-    RESULTS_DIR / "step12_group_comparison.csv",
+    RESULTS_DIR / "step11_group_comparison.csv",
     index=False
 )
 
@@ -548,9 +548,9 @@ print("\n========== STEP 11 OUTPUT VERIFICATION ==========")
 
 output_files = [
 
-    "step12_fair_model_comparison.csv",
+    "step11_fair_model_comparison.csv",
 
-    "step12_group_comparison.csv",
+    "step11_group_comparison.csv",
 
     "step11_individual_prediction_comparison.csv",
 
