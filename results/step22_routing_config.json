@@ -1,0 +1,22 @@
+{
+    "step": 22,
+    "band_gap_threshold_eV": 3.0,
+    "probability_threshold": 0.27499999999999997,
+    "minimum_recall_target": 0.8,
+    "validation_recall": 0.8058252427184466,
+    "validation_precision": 0.5533333333333333,
+    "validation_f1": 0.6561264822134387,
+    "best_group_cv_f1": 0.6875820861121469,
+    "best_parameters": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 20,
+        "model__max_features": 0.7,
+        "model__min_samples_leaf": 3,
+        "model__min_samples_split": 8,
+        "model__n_estimators": 500
+    },
+    "status": "Recall target achieved",
+    "group_overlap": 0,
+    "final_test_used_for_optimization": false,
+    "baseline_model": "step20_routing_classifier_candidate.pkl"
+}

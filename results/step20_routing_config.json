@@ -1,0 +1,15 @@
+{
+    "step": 20,
+    "band_gap_threshold_eV": 3.0,
+    "probability_threshold": 0.35,
+    "minimum_high_gap_recall": 0.8,
+    "selection_status": "No threshold achieved recall >= 0.80. Best F1 selected provisionally.",
+    "validation_recall": 0.6504854368932039,
+    "validation_mae": 0.4273370611653998,
+    "test_accuracy": 0.9424538545059717,
+    "test_precision": 0.7142857142857143,
+    "test_recall": 0.7368421052631579,
+    "test_f1": 0.7253886010362695,
+    "group_overlap": 0,
+    "final_test_used_for_threshold_selection": false
+}

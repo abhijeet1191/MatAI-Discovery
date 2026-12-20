@@ -1,0 +1,26 @@
+{
+    "step": 21,
+    "validation_type": "Group-aware independent test evaluation",
+    "dataset_samples": 4604,
+    "test_samples": 921,
+    "test_unique_groups": 921,
+    "input_features": 132,
+    "band_gap_threshold_eV": 3.0,
+    "probability_threshold": 0.35,
+    "accuracy": 0.9424538545059717,
+    "precision": 0.7142857142857143,
+    "recall": 0.7368421052631579,
+    "f1_score": 0.7253886010362695,
+    "balanced_accuracy": 0.851471900089206,
+    "roc_auc": 0.9521027144131515,
+    "false_positives": 28,
+    "false_negatives": 25,
+    "true_positives": 70,
+    "true_negatives": 798,
+    "source_models": [
+        "step20_routing_classifier_candidate.pkl",
+        "step20_general_model_candidate.pkl",
+        "step20_specialized_model_candidate.pkl"
+    ],
+    "models_retrained": false
+}
