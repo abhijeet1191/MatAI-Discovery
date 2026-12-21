@@ -1,0 +1,3 @@
+Model,TN,FP,FN,TP
+Original,798,28,25,70
+Optimized,746,80,12,83

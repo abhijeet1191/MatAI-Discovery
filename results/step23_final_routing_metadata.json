@@ -1,0 +1,16 @@
+{
+    "step": 23,
+    "total_samples": 4604,
+    "input_features": 132,
+    "training_samples": 2762,
+    "validation_samples": 921,
+    "final_test_samples": 921,
+    "group_overlap": 0,
+    "band_gap_threshold_eV": 3.0,
+    "original_probability_threshold": 0.35,
+    "optimized_probability_threshold": 0.27499999999999997,
+    "original_classifier_f1": 0.7253886010362695,
+    "optimized_classifier_f1": 0.6434108527131783,
+    "final_test_used_for_optimization": false,
+    "original_champion_preserved": true
+}

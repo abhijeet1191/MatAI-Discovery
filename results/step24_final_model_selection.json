@@ -1,0 +1,19 @@
+{
+    "step": 24,
+    "project": "MatAI Discovery",
+    "dataset_samples": 4604,
+    "input_features": 132,
+    "training_samples": 2762,
+    "validation_samples": 921,
+    "final_test_samples": 921,
+    "group_overlap": 0,
+    "overall_selected_model": "Original Routing",
+    "selection_metric": "Lowest validation MAE",
+    "high_gap_best_model": "Optimized Routing",
+    "original_probability_threshold": 0.35,
+    "optimized_probability_threshold": 0.27499999999999997,
+    "original_champion_preserved": true,
+    "final_test_used_for_selection": false,
+    "model_retrained": false,
+    "selection_status": "COMPLETED"
+}

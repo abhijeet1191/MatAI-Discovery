@@ -1,0 +1,21 @@
+{
+    "step": 25,
+    "dataset_samples": 4604,
+    "input_features": 132,
+    "test_samples": 921,
+    "test_unique_groups": 921,
+    "group_separation": true,
+    "models_compared": [
+        "Original Extra Trees",
+        "Step 20 General Model"
+    ],
+    "prediction_consistency": true,
+    "mean_absolute_prediction_difference": 0.10611082157075645,
+    "maximum_prediction_difference": 1.842300000000015,
+    "predictions_identical": false,
+    "best_model_by_mae": "Original Extra Trees",
+    "selection_metric": "MAE",
+    "original_champion_modified": false,
+    "model_retrained": false,
+    "audit_status": "COMPLETED"
+}

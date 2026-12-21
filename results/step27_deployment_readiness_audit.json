@@ -1,0 +1,15 @@
+{
+    "step": 27,
+    "step_name": "Deployment Readiness",
+    "dataset_samples": 4604,
+    "input_features": 132,
+    "model_path": "C:\\Users\\singh\\OneDrive\\Desktop\\MatAI Discovery \u2014 AI-Based Material Discovery\\results\\step20_general_model_candidate.pkl",
+    "feature_names_match": true,
+    "model_feature_match": true,
+    "single_prediction_status": "SUCCESS",
+    "batch_successful": 5,
+    "batch_failed": 0,
+    "invalid_inputs_tested": 3,
+    "invalid_inputs_rejected": 3,
+    "deployment_readiness": "PASSED"
+}
